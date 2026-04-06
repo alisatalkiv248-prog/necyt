@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KILAT AROMA</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Georgia', serif;
+    background: #f5f1ec;
+    color: #2f2f2f;
+    overflow-x: hidden;
+}
+
+/* PAGES (как отдельные страницы) */
+.page {
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transform: translateX(40px);
+    transition: 0.6s ease;
+    pointer-events: none;
+}
+.page.active {
+    opacity: 1;
+    transform: translateX(0);
+    pointer-events: all;
+}
+
+/* HERO */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.hero h1 {
+    background: rgba(255,255,255,0.6);
+    padding: 20px;
+    letter-spacing: 5px;
+}
+
+/* DESCRIPTION */
+.desc {
+    text-align: center;
+    padding: 50px 20px;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* BURGER */
+header {
+    position: fixed;
+    right: 0;
+    top: 0;
+    padding: 20px;
+    z-index: 1000;
+}
+.burger div {
+    width: 30px;
+    height: 3px;
+    background: black;
+    margin: 6px;
+}
+
+/* MENU */
+.menu {
+    position: fixed;
+    right: -260px;
+    top: 0;
+    width: 260px;
+    height: 100%;
+    background: white;
+    padding: 40px;
+    transition: 0.4s;
+}
+.menu.active { right: 0; }
+
+.menu p {
+    margin: 20px 0;
+    cursor: pointer;
+}
+
+/* BUTTONS */
+.btn {
+    margin: 10px auto;
+    padding: 12px;
+    width: 200px;
+    background: #d8cfc4;
+}
+
+/* GRID */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill,minmax(150px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+.product img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+/* BOTTLES */
+.bottles {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+.bottle {
+    width: 70px;
+    height: 110px;
+    background: #eee;
+    border-radius: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div onclick="toggleMenu()">
+    <div class="burger"><div></div><div></div><div></div></div>
+</div>
+</header>
+
+<div class="menu" id="menu">
+    <p onclick="openPage('home')">Главная</p>
+    <p onclick="openPage('catalog')">Ассортимент</p>
+    <p onclick="openPage('reviews')">Отзывы</p>
+    <p onclick="openPage('about')">О нас</p>
+    <p onclick="openPage('bottles')">Флаконы</p>
+</div>
+
+<!-- HOME -->
+<div id="home" class="page active">
+    <div class="hero">
+        <h1>KILAT AROMA</h1>
+    </div>
+
+    <div class="desc">
+        <p><b>Масляные духи по мотивам оригиналов</b></p>
+
+        <p>
+        • стойкость до 12 часов<br>
+        • насыщенное раскрытие<br>
+        • более 100 ароматов
+        </p>
+
+        <p>
+        80 мл — 2780₽<br>
+        50 мл — 2500₽<br>
+        30 мл — 1500₽<br>
+        15 мл — 1000₽
+        </p>
+
+        <div class="btn">WhatsApp</div>
+        <div class="btn">Telegram</div>
+        <div class="btn">Max</div>
+    </div>
+</div>
+
+<!-- CATALOG -->
+<div id="catalog" class="page">
+    <h2 style="text-align:center">Ассортимент</h2>
+    <div class="grid" id="products"></div>
+</div>
+
+<!-- REVIEWS -->
+<div id="reviews" class="page">
+    <h2 style="text-align:center">Отзывы</h2>
+    <div style="padding:20px">
+        <p>⭐️⭐️⭐️⭐️⭐️ — Очень стойкие</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Пахнет дорого</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Любимый аромат</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Беру постоянно</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Супер</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Отличные духи</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Советую</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Классные</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Очень нравится</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Долго держится</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Топ</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Буду брать ещё</p>
+        <p>⭐️⭐️⭐️⭐️⭐️ — Отлично</p>
+
+        <p>⭐️⭐️⭐️⭐️ — Нормально</p>
+        <p>⭐️⭐️⭐️⭐️ — Ожидала больше</p>
+        <p>⭐️⭐️⭐️⭐️ — На любителя</p>
+        <p>⭐️⭐️⭐️⭐️ — В целом ок</p>
+        <p>⭐️⭐️⭐️⭐️ — Запах хороший</p>
+        <p>⭐️⭐️⭐️⭐️ — Можно брать</p>
+        <p>⭐️⭐️⭐️⭐️ — Неплохо</p>
+    </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page">
+    <h2 style="text-align:center">О нас</h2>
+    <div style="padding:20px;text-align:center">
+        <p>ИП Чертанова Кристина Анатольевна</p>
+        <p>Телефон: 8 (951) 520-56-78</p>
+        <p>Ростов-на-Дону</p>
+    </div>
+</div>
+
+<!-- BOTTLES -->
+<div id="bottles" class="page">
+    <h2 style="text-align:center">Флаконы</h2>
+    <div class="bottles">
+        <div class="bottle"></div>
+        <div class="bottle"></div>
+        <div class="bottle"></div>
+        <div class="bottle"></div>
+    </div>
+    <p style="text-align:center">80 • 50 • 30 • 15 мл</p>
+</div>
+
+<script>
+// меню
+function toggleMenu(){
+    document.getElementById('menu').classList.toggle('active');
+}
+
+// страницы
+function openPage(id){
+    document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+    setTimeout(()=>{document.getElementById(id).classList.add('active');},50);
+    document.getElementById('menu').classList.remove('active');
+}
+
+// товары
+const container=document.getElementById('products');
+for(let i=1;i<=100;i++){
+    const div=document.createElement('div');
+    div.className='product';
+    div.innerHTML=`
+    <img src="https://source.unsplash.com/300x300/?perfume&sig=${i}">
+    <p>Аромат ${i}</p>
+    `;
+    container.appendChild(div);
+}
+</script>
+
+</body>
+</html>
